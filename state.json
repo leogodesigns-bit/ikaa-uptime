@@ -12,8 +12,8 @@
  },
  "https://www.ikaajewellery.com/": {
   "alerted": false,
-  "down_since": "2026-12-17T00:32:40+00:00",
-  "fails": 1
+  "down_since": null,
+  "fails": 0
  },
  "https://www.ikaajewellery.com/api/health": {
   "alerted": false,
@@ -22,7 +22,7 @@
  },
  "https://www.ikaajewellery.com/products/IK-EAR-036": {
   "alerted": false,
-  "down_since": "2026-12-17T00:32:40+00:00",
-  "fails": 1
+  "down_since": null,
+  "fails": 0
  }
 }
