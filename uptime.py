@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Every 5 minutes (GitHub Actions): is each Ikaa site up? A site counts as down after 2
-failed checks in a row; then one WhatsApp, and one more when it is back. State is kept
+"""Every 5 minutes (GitHub Actions): is each Ikaa site up? A site counts as down after 1
+failed check (retried once after 20s); then one WhatsApp, and one more when it is back. State is kept
 in state.json, committed by the workflow only when something changes (plus a monthly
 keep-alive commit, so GitHub never disables the schedule for inactivity)."""
 import json, os, subprocess, sys, time, datetime, urllib.request
@@ -55,7 +55,7 @@ def main():
         else:
             s['fails'] += 1
             s['down_since'] = s['down_since'] or now.isoformat(timespec='seconds')
-            if s['fails'] >= 2 and not s['alerted']:
+            if s['fails'] >= 1 and not s['alerted']:  # GitHub runs this cron ~every 6h, not 5 min (17 Dec outage missed)
                 alert(f'{name} is down', f'{url}: {info} ({s["fails"]} checks in a row).', urgent=True)
                 s['alerted'] = True
     last = state.get('_keepalive')

@@ -1,4 +1,4 @@
-# Ikaa uptime: every 5 minutes, from GitHub (not Railway). WhatsApp after 2 failed checks
+# Ikaa uptime: every 5 minutes, from GitHub (not Railway). WhatsApp after 1 failed check (retried)
 # in a row, and again when the site is back. Public repo: Actions minutes are free.
 name: uptime
 on:
